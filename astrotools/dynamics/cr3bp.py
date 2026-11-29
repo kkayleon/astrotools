@@ -1,14 +1,8 @@
 # Circular Restricted Three-Body Problem (CR3BP) dynamics
 
-from astrotools.constants import G, mu_Earth, mu_Moon, r_Earth
+from astrotools.constants import pi1, pi2
 import numpy as np
 cos, sin, sqrt = np.cos, np.sin, np.sqrt
-
-# Earth-moon system parameters (1: Earth, 2: Moon)
-mu1, mu2 = mu_Earth, mu_Moon
-r12 = 384400.0               # [km] Earth-Moon distance (characteristic length)
-mu = mu1 + mu2               # [km^3/s^2] Characteristic gravitational parameter
-pi1, pi2 = mu1/mu, mu2/mu    # [] Mass ratios
 
 # Distance from barycenter (origin) to each primary
 def r1r2(r):
@@ -34,4 +28,4 @@ def jacobi_constant(r, v):
     # Pseudo-potential 
     U_pseudo = 0.5*(r[0]**2 + r[1]**2) + (pi1/r1 + pi2/r2)
 
-    return 0.5*np.dot(v,v) - U_pseudo
+    return 2*U_pseudo - np.dot(v,v)  

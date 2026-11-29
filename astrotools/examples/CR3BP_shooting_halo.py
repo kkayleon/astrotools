@@ -32,6 +32,7 @@ else:
 # Jacobi constant conservation check
 C_i = jacobi_constant(state0_corr[:3], state0_corr[3:])
 C_f = jacobi_constant(statef[:3], statef[3:])
+print(f"Jacobi constant: {C_i:.4f}")
 print(f"Jacobi constant difference: {abs(C_i - C_f):.12f}")
 
 plt.show()
