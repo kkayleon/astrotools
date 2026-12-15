@@ -6,6 +6,21 @@ A Python toolkit for astrodynamics — orbital propagation, coordinate transform
 
 ---
 
+## Table of contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Project structure](#project-structure)
+- [Examples](#examples)
+  - [QZSS Tundra orbit](#qzss-tundra-orbit)
+  - [CR3BP L2 Southern Butterfly Orbit](#cr3bp-l2-southern-butterfly-orbit)
+  - [CR3BP 3:1 Resonant Orbit](#cr3bp-31-resonant-orbit)
+  - [CR3BP L1 halo orbit (single shooting)](#cr3bp-l1-halo-orbit-single-shooting)
+- [Roadmap](#roadmap)
+- [References](#references)
+
+---
+
 ## Features
 
 - **Two-body propagation (R2BP)**, with optional J2 perturbation
@@ -52,7 +67,6 @@ astrotools/
     ├── R2BP_leo_sso.py                  # LEO sun-synchronous orbit + ground track
     ├── R2BP_molniya.py                  # Molniya orbit + ground track
     ├── R2BP_qzss_tundra.py              # QZSS Tundra orbit + ground track
-    ├── CR3BP_L4.py                      # Perturbed L4 trajectory
     ├── CR3BP_2to1_resonant.py           # 2:1 resonant orbit
     ├── CR3BP_3to1_resonant.py           # 3:1 resonant orbit
     ├── CR3BP_L2_southern_butterfly.py  # JPL Earth–Moon southern butterfly orbit
