@@ -71,9 +71,9 @@ The [QZSS Tundra example](astrotools/examples/R2BP_qzss_tundra.py) propagates a 
 
 ![QZSS Tundra Ground Track](figures/qzss_tundra.png)
 
-### CR3BP Southern Butterfly Orbit
+### CR3BP L2 Southern Butterfly Orbit
 
-The [southern butterfly example](astrotools/examples/CR3BP_L2_southern_butterfly.py) propagates an Earth–Moon orbit from the JPL Three-Body Periodic Orbits catalog [6] over one period (11.33393 TU) using DOP853. It reports the maximum Jacobi drift from the initial state and the maximum difference from the catalog value.
+The [southern butterfly example](astrotools/examples/CR3BP_L2_southern_butterfly.py) uses DOP853 to propagate the Earth–Moon L2 southern butterfly orbit from the JPL Three-Body Periodic Orbits catalog [6] over one period (11.33393 TU). The initial state matches the southern-branch export. Across all 1,502 timestamps in the export, the maximum position difference was `3.13e-11 LU` and the maximum velocity difference was `2.33e-11 LU/TU`.
 
 ```text
 Jacobi constant (JPL Database):            2.7866655100182500
