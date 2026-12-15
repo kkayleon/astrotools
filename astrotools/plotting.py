@@ -1,5 +1,7 @@
 # Plotting
 
+from unicodedata import name
+
 from astrotools.constants import r_Earth
 from astrotools.epoch import latLongECEF
 from astrotools.dynamics.cr3bp import pi1, pi2
@@ -82,8 +84,8 @@ def cr3bp_orbit_3d(traj, bounds_xy=[-1.5, 1.5, -1.2, 1.2], bounds_z=[-0.3, 0.3])
     colors = ['red', 'red', 'red', 'green', 'green']
     for i, (name, color) in enumerate(zip(names, colors)):
         px, py, pz = libration_points[i]
-        ax.scatter(px, py, pz, color=color, s=50)
-        ax.text(px, py, pz, name)
+        ax.scatter(px, py, pz, color=color, s=50, axlim_clip=True)
+        ax.text(px, py, pz, name, axlim_clip=True)
 
     # Labels, limits, aspect
     ax.set_xlabel('x (non-dim)')

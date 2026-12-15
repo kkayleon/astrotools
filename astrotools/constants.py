@@ -7,23 +7,24 @@ G = 6.67430E-20             # [km^3/kg/s^2]
 day = 86400.0               # [s]
 
 # Earth 
-mu_Earth = 398600.4418      # [km^3/s^2]
+mu_Earth = 398600.435507    # [km^3/s^2]
 J2_Earth = 1.08263E-3       # []
 r_Earth = 6378.1366         # [km]
 
 # Moon
 mu_Moon = 4902.800066       # [km^3/s^2]
-r_Moon = 1737.4             # [km] 
+r_Moon = 1737.1             # [km]
 
 
 # Earth-Moon CR3BP characteristic units and conversions
 mu1, mu2 = mu_Earth, mu_Moon
-r12 = 384400.0               # [km] Earth-Moon distance (characteristic length)
+r12 = 389703                 # [km] Earth-Moon distance (characteristic length)
 mu = mu1 + mu2               # [km^3/s^2] Characteristic gravitational parameter
-pi1, pi2 = mu1/mu, mu2/mu    # [] Mass ratios
+pi1 = mu1/mu                 # [] Mass ratios
+pi2 = 1.215058560962404E-2
 
 L_star = r12                        # [km] characteristic length
-T_star = np.sqrt(L_star**3/mu)      # [s] characteristic time (1/mean motion)
+T_star = 382981                     # [s] characteristic time (1/mean motion)
 V_star = L_star / T_star            # [km/s] characteristic velocity
 
 # Seconds to days

@@ -10,7 +10,7 @@ from scipy.integrate import solve_ivp
 func_accel_CR3BP = lambda r, v: acceleration(r, v)
 
 # Integrator wrapper for CR3BP trajectory propagation
-def propagate_dopr853_cr3bp(r0, v0, n, dt, func_accel):
+def propagate_dopr853_cr3bp(r0, v0, n, dt, func_accel, *, rtol=1e-10, atol=1e-12):
     # dydt = f(t,y) input for DOPR853 solver
     def f(t,y):
         r = y[:3]
@@ -23,8 +23,6 @@ def propagate_dopr853_cr3bp(r0, v0, n, dt, func_accel):
     tspan = (0, n*dt)
     y0 = np.concatenate([r0, v0])
     t_eval = np.linspace(0, n*dt, n+1)
-    rtol = 1e-10
-    atol = 1e-12
 
     # DOPR853 solve
     sol = solve_ivp(f, tspan, y0, 'DOP853', t_eval, rtol=rtol, atol=atol)
@@ -38,5 +36,5 @@ def propagate_dopr853_cr3bp(r0, v0, n, dt, func_accel):
 
 
 # Trajectory propagation for CR3BP
-def trajectory(r0, v0, n, dt):
-    return propagate_dopr853_cr3bp(r0, v0, n, dt, func_accel_CR3BP)
+def trajectory(r0, v0, n, dt, *, rtol=1e-10, atol=1e-12):
+    return propagate_dopr853_cr3bp(r0, v0, n, dt, func_accel_CR3BP, rtol=rtol, atol=atol)
